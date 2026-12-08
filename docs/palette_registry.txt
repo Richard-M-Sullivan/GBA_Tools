@@ -1,0 +1,23 @@
+palette_registry
+
+The palette registry is a service that does two things:
+
+1. It lets the user define a color palette (a list of colors grouped by name).
+
+2. It lets the user add and remove color palettes to palette memory while
+    preventing duplicate color entries and preserving color locations across
+    updates.
+
+3. It lets users update tile entries to use a specific palette
+
+This module should only be used for the GBA's tile based modes.
+It supports 4, 8, and 16 bits per pixel formats for both sprite tiles and background tiles.
+
+
+Defining Palettes:
+
+Adding Palettes To The Registry:
+
+Removing Palettes From The Registry:
+
+Applying A Palette To A Tile:
