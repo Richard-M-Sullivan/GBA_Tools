@@ -11,7 +11,7 @@ CFLAGS := -std=c99 -Wall -Wextra -g\
           -O2 -Iinclude
 
 TEST_CC := gcc
-TEST_CFLAGS := -std=c99 -Wall -Wextra -g -fsanitize=address,undefined -Iinclude -Ithird-party/unity
+TEST_CFLAGS := -std=c99 -Wall -Wextra -g -fsanitize=address,undefined -Iinclude -Imock -Ithird-party/unity
 
 AR := arm-none-eabi-ar
 ARFLAGS := -rcs

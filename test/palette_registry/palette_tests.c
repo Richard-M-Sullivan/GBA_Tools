@@ -5,19 +5,19 @@ static void test_color_create(void)
 {
     BRIC_Color color;
 
-    unsigned short low_bits  = (unsigned short) 0b0000000000011111;
-    unsigned short mid_bits  = (unsigned short) 0b0000001111100000;
-    unsigned short high_bits = (unsigned short) 0b0111110000000000;
-    unsigned short all_bits = low_bits + mid_bits + high_bits;
+    unsigned short red_bits  = (unsigned short) 0b0000000000011111;
+    unsigned short green_bits  = (unsigned short) 0b0000001111100000;
+    unsigned short blue_bits = (unsigned short) 0b0111110000000000;
+    unsigned short all_bits = red_bits + green_bits + blue_bits;
 
-    color = BRIC_rgbToColor(0 , 0 , 31);
-    TEST_ASSERT_EQUAL_INT16(low_bits, color);
+    color = BRIC_rgbToColor(31 , 0 , 0 );
+    TEST_ASSERT_EQUAL_INT16(red_bits, color);
 
     color = BRIC_rgbToColor(0 , 31, 0 );
-    TEST_ASSERT_EQUAL_INT16(mid_bits, color);
+    TEST_ASSERT_EQUAL_INT16(green_bits, color);
 
-    color = BRIC_rgbToColor(31, 0 , 0 );
-    TEST_ASSERT_EQUAL_INT16(high_bits, color);
+    color = BRIC_rgbToColor(0 , 0 , 31 );
+    TEST_ASSERT_EQUAL_INT16(blue_bits, color);
 
     color = BRIC_rgbToColor(31, 31, 31);
     TEST_ASSERT_EQUAL_INT16(all_bits, color);
