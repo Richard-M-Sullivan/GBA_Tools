@@ -1,8 +1,8 @@
 #ifndef TONC_H
 #define TONC_H
 
-#include <stdio.h>
+#include <string.h>
 
-void test(void);
+void memcpy16(short *dest,short *arr,int len);
 
 #endif

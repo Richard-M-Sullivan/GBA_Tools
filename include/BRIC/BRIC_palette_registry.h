@@ -4,28 +4,22 @@
 #include "BRIC/BRIC_palette.h"
 
 typedef struct {
-    BRIC_Color *buff_start;
+    BRIC_Color *start;
+    BRIC_Color *end;
     BRIC_Color *free;
 } BRIC_PalRegistry;
-
-typedef struct {
-    BRIC_Color *start;
-    short len;
-    BRIC_Palette *palette;    
-} BRIC_PalEntry;
-
 
 // initialize the registry 
 void BRIC_pr_init(BRIC_PalRegistry *pr, void *addr_start);
 
 void BRIC_pr_add(BRIC_PalRegistry *pr,
-                 BRIC_PalEntry *entry);
+                 BRIC_Palette *entry);
 
 void BRIC_pr_remove(BRIC_PalRegistry *pr,
-                    BRIC_PalEntry *entry);
+                    BRIC_Palette *entry);
 
 void BRIC_pr_update(BRIC_PalRegistry *pr,
-                    BRIC_PalEntry *oldEntry,
-                    BRIC_PalEntry *newEntry);
+                    BRIC_Palette *oldPalette,
+                    BRIC_Palette *newPalette);
 
 #endif

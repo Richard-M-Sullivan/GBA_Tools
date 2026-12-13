@@ -8,10 +8,10 @@ CC := arm-none-eabi-gcc
 CFLAGS := -std=c99 -Wall -Wextra -g\
           -mcpu=arm7tdmi -mtune=arm7tdmi\
           -mthumb -mthumb-interwork\
-          -O2 -Iinclude
+          -O2 -Iinclude -I/opt/devkitpro/libtonc/include
 
 TEST_CC := gcc
-TEST_CFLAGS := -std=c99 -Wall -Wextra -g -fsanitize=address,undefined -Iinclude -Imock -Ithird-party/unity
+TEST_CFLAGS := -std=c99 -Wall -Wextra -g -O0 -fsanitize=address,undefined -Iinclude -Imock -Ithird-party/unity
 
 AR := arm-none-eabi-ar
 ARFLAGS := -rcs

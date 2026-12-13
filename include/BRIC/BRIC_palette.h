@@ -9,7 +9,8 @@ typedef short BRIC_Color;
 
 typedef struct {
     BRIC_Color *paletteArr;
-    int num_colors;
+    short len;
+    short start;
 } BRIC_Palette;
 
 // Returns a 15 bit color in a 16 bit variable
