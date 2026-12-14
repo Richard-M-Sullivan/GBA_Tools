@@ -13,6 +13,12 @@ typedef struct {
     short start;
 } BRIC_Palette;
 
+static const BRIC_Palette BRIC_new_Palette = {
+    .paletteArr = 0,
+    .len = 0,
+    .start = -1
+};
+
 // Returns a 15 bit color in a 16 bit variable
 // red, green, and blue take a value between 0 and 31
 // If bad input, bit 16 will be 1

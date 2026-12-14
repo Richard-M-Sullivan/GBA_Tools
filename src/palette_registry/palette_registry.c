@@ -56,6 +56,38 @@ void BRIC_pr_remove(
     BRIC_PalRegistry *pr,
     BRIC_Palette *palette )
 {
+    // if the palette is negative do nothing
+    if (palette->start < 0 || palette->len < 1) {
+        return;
+    }
+
+    // if the palette is outside of what has been allocated do nothing
+    if (palette->start >= 256) {
+        palette->start = -1;
+        return;
+    }
+
+    // if the palette does not fit do nothing
+    if (palette->start + palette->len > 256) {
+        return;
+    }
+
+    // zero out the memory located at that location
+    memset16(pr->start + palette->start, 0, palette->len);
+
+    // if the palette is at the end, then remove and set the end
+    if (pr->start + palette->start + palette->len == pr->end) {
+        pr->end = pr->start + palette->start;
+    }
+
+        // check the last empty palette. If at the end remove
+            // if removed loop and check the last empty palette
+
+
+    // if the palette is before the end,
+    // figure out where too insert an empty color
+    // insert the empty color in the color chain
+
 
 }
 
@@ -65,4 +97,16 @@ void BRIC_pr_update(
     BRIC_Palette *newPalette )
 {
 
+}
+
+_BRIC_FreeColor _BRIC_new_FreeColor(short size, short next) {
+    return (_BRIC_FreeColor)(((size << 8) + (next & 0x00ff)) | 0x8000);
+}
+
+short _BRIC_FreeColor_get_size(_BRIC_FreeColor free) {
+    return (free - 0x8000) >> 8;
+}
+
+short _BRIC_FreeColor_get_next(_BRIC_FreeColor free) {
+    return (free & 0x00ff);
 }
